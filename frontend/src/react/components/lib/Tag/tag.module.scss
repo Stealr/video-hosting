@@ -1,0 +1,33 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.tag {
+    @include f.button-small;
+
+    color: $white-text-field-main-text-dark;
+    background-color: $tag-button-dark;
+    padding: 0.7rem 1.6rem;
+    border-radius: 1rem;
+    border: none;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &.navTag {
+        &:hover:not(.active) {
+            background-color: $red-hovering-tag-button-dark;
+        }
+    }
+
+    &.selector {
+        &.active {
+            background-color: hsla(0, 0%, 91%, 1);
+            color: hsla(0, 0%, 0%, 1);
+        }
+
+        &:hover:not(.active) {
+            background-color: rgba(182, 182, 182, 0.253);
+        }
+    }
+}

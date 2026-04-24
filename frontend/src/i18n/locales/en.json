@@ -1,0 +1,463 @@
+{
+    "accountPopup": {
+        "theme": "Theme",
+        "language": "Language",
+        "settings": "Settings",
+        "logout": "Log Out",
+        "studio": "Studio",
+        "russian": "Russian",
+        "english": "English"
+    },
+
+    "notificationsPopup": {
+        "notifications": "Notifications"
+    },
+
+    "toast": {
+        "mediaReady": "Media is ready and published.",
+        "mediaFailed": "Upload or processing failed.",
+        "reactionSaved": "Your reaction was saved.",
+        "reactionError": "Could not save reaction.",
+        "subscribeSuccess": "You subscribed to the channel.",
+        "unsubscribeSuccess": "You unsubscribed from the channel.",
+        "subscribeError": "Could not update subscription."
+    },
+
+    "header": {
+        "create": "Create",
+        "login": "Log In",
+        "createOptions": {
+            "addVideo": "Add video",
+            "addArticle": "Add article",
+            "addAudio": "Upload audio"
+        }
+    },
+
+    "searchInput": {
+        "placeholder": "Search"
+    },
+
+    "homePage": {
+        "popular": "Popular",
+        "shortVideos": "Short Videos",
+        "audio": "Audio",
+        "seeMore": "See more"
+    },
+
+    "sidebar": {
+        "defaultBtns": {
+            "home": "Home",
+            "video": "Videos",
+            "article": "Articles",
+            "audio": "Audio"
+        },
+        "authBtns": {
+            "subscriptions": "Subscriptions",
+            "history": "History",
+            "playlists": "Playlists",
+            "watchLater": "Watch later",
+            "likes": "Liked"
+        },
+        "studioBtns": {
+            "home": "Home",
+            "publications": "Publications",
+            "statistics": "Statistics",
+            "monetization": "Monetization"
+        },
+        "settingsBtns": {
+            "profile": "Profile",
+            "confidentiality": "Privacy"
+        },
+        "profileName": "User Name",
+        "settingsTitle": "Settings"
+    },
+
+    "infoPanel": {
+        "subscribe": "Subscribe"
+    },
+
+    "subscriptionCard": {
+        "subscribe": "Subscribe",
+        "subscribed": "Subscribed",
+        "unsubscribe": "Unsubscribe",
+        "enableNotifications": "Enable notifications",
+        "disableNotifications": "Disable notifications"
+    },
+
+    "interactionPanel": {
+        "volume": "Volume",
+        "like": "Like",
+        "dislike": "Dislike",
+        "comments": "Comments",
+        "share": "Share",
+        "scrollUp": "Up",
+        "scrollDown": "Down",
+        "soundOn": "Turn sound on",
+        "soundOff": "Turn sound off",
+        "ellipsisActions": {
+            "notShow": "Do not show",
+            "autoScroll": "Auto scroll",
+            "report": "Report"
+        }
+    },
+
+    "actionBar": {
+        "like": "Like",
+        "dislike": "Dislike",
+        "share": "Share",
+        "save": "Save"
+    },
+
+    "shareContentModal": {
+        "title": "Share",
+        "emailLabel": "Email",
+        "emailPlaceholder": "Enter your email"
+    },
+
+    "commentSection": {
+        "title": "Comments"
+    },
+
+    "commentInput": {
+        "placeholder": "Write a comment"
+    },
+
+    "commentCard": {
+        "reply": "Reply"
+    },
+
+    "articleFeed": {
+        "hot": "Hot",
+        "popular": "Popular",
+        "currentlyReading": "Currently Reading"
+    },
+
+    "contentNavigation": {
+        "title": "Contents"
+    },
+
+    "subscriptionsPage": {
+        "title": "Subscriptions",
+        "loading": "Loading...",
+        "empty": "No subscriptions yet.",
+        "error": "Failed to load subscriptions."
+    },
+
+    "historyPage": {
+        "title": "History",
+        "searchPlaceholder": "Search history",
+        "emptyMessage": "History is empty"
+    },
+
+    "playlistsPage": {
+        "title": "My playlists"
+    },
+
+    "watchLaterPage": {
+        "title": "Watch later",
+        "searchPlaceholder": "Search history",
+        "playAll": "Play all"
+    },
+
+    "likesPage": {
+        "title": "Liked",
+        "searchPlaceholder": "Search history",
+        "playAll": "Play all",
+        "loading": "Loading...",
+        "empty": "No liked videos in this category.",
+        "error": "Failed to load likes.",
+        "articlesNotSupported": "Article likes are not available yet."
+    },
+
+    "settings": {
+        "profileSettings": "Profile settings",
+        "profilePhoto": "Profile photo",
+        "profilePhotoHint": "Select an image that will be visible to other users. Supported format: 1:1",
+        "profileBanner": "Profile banner",
+        "profileBannerHint": "Select images sized 2048 x 1152",
+        "uploadImage": "Upload image",
+        "edit": "Edit",
+        "username": "Username",
+        "usernamePlaceholder": "Username",
+        "selectPlaceholder" : "Select",
+        "url": "URL",
+        "urlPlaceholder": "URL",
+        "email": "Email",
+        "emailPlaceholder": "Email",
+        "description": "Description",
+        "descriptionPlaceholder": "You can write anything that might be interesting to other users",
+        "socials": "Social media",
+        "socialLinkPlaceholder": "Link",
+        "notifyBloggers": "Receive notifications from bloggers"
+    },
+
+    "upload": {
+        "dragDropText": "Paste a video or upload from files",
+        "button": "Download",
+        "errors": {
+            "invalidType": "Only video and audio files are allowed",
+            "tooLarge": "File is too large (max 5 GB)"
+        }
+    },
+
+    "confidentiality": {
+        "title": "Privacy settings",
+        "showEmail": "Show email address on profile page",
+        "publicPlaylists": "Make playlists public",
+        "rssFeeds": "RSS Feeds",
+        "password": "Password",
+        "change": "Change"
+    },
+
+    "register": {
+        "title": "Register",
+        "usernamePlaceholder": "Username",
+        "required": "This field is required",
+        "emailPlaceholder": "Email",
+        "passwordPlaceholder": "Password",
+        "confirmPasswordPlaceholder": "Confirm password",
+        "termsRequired": "You must agree to the terms",
+        "termsText": "I agree to the processing of ",
+        "personalData": "personal data",
+        "andText": " and the ",
+        "userAgreement": "user agreement"
+    },
+
+    "login": {
+        "title": "Login",
+        "emailPlaceholder": "Email",
+        "required": "This field cannot be empty",
+        "passwordPlaceholder": "Password",
+        "rememberMe": "Remember me",
+        "registerButton": "Register",
+        "loginButton": "Log in",
+        "forgotPassword": "Forgot password?"
+    },
+
+    "passwordRecovery": {
+        "title": "Forgot password?",
+        "info": "We'll send you a link to reset your password via email",
+        "emailPlaceholder": "Email",
+        "emailRequired": "This field is required",
+        "sendButton": "Send"
+    },
+
+    "passwordReset": {
+        "title": "Change password",
+        "password": {
+            "placeholder": "Password",
+            "required": "Field must not be empty"
+        },
+        "confirmPassword": {
+            "placeholder": "Repeat password",
+            "required": "Field must not be empty"
+        },
+        "submit": "Save"
+    },
+
+    "playlistDetail": {
+        "title": "Playlist title",
+        "watchAll": "Watch all"
+    },
+
+    "channelDetail": {
+        "popular": "Popular",
+        "popularVideos": "Popular videos of the channel",
+        "shorts": "Shorts",
+        "shortsVideos": "Short videos",
+        "articles": "Articles",
+        "articlesContent": "Articles",
+        "subscribe": "Subscribe",
+        "subscribed": "Subscribed",
+        "unsubscribe": "Unsubscribe"
+    },
+
+    "homeStudio": {
+        "createStudio": "Create studio",
+        "uploadVideo": "Upload video",
+        "writeArticle": "Write article",
+        "uploadAudio": "Upload audio",
+        "content": "Content",
+        "published": "Published",
+        "drafts": "Drafts",
+        "moderation": "Under moderation",
+        "statistics": "Statistics",
+        "views": "Views",
+        "likes": "Likes",
+        "subscribers": "Subscribers",
+        "monetization": "Monetization",
+        "betaVersion": "Beta version",
+        "connect": "Connect"
+    },
+
+    "studio": {
+        "pages": {
+            "home": "Studio",
+            "publications": "Publications",
+            "createArticle": "Create article",
+            "statistics": "Statistics"
+        },
+
+        "publications": {
+            "columns": {
+                "title": "Publication",
+                "type": "Type",
+                "date": "Date",
+                "status": "Status",
+                "actions": "Actions"
+            },
+            "noContent": "No content uploaded"
+        },
+
+        "statistics": {
+            "subscribers": "Subscribers",
+            "views": "Views",
+            "likes": "Likes",
+            "mostPopular": "Views of most popular publication",
+            "leastPopular": "Views of least popular publication",
+            "averageViews": "Average views per publication",
+            "noData": "No data available to display statistics"
+        },
+
+        "createVideo": {
+            "title": "Create video"
+        },
+
+        "uploadFile": {
+            "title": "Upload file"
+        },
+
+        "video": {
+            "fields": {
+                "title": {
+                    "label": "Video title",
+                    "placeholder": "Title"
+                },
+                "description": {
+                    "label": "Description",
+                    "placeholder": "You can write anything that might be interesting to other users"
+                },
+                "upload": {
+                    "label": "Upload video file",
+                    "hint": "Choose an image that will be shown on the video card"
+                },
+                "format": {
+                    "label": "Select video format"
+                }
+            },
+            "types": {
+                "video": "Video",
+                "short": "Shorts",
+                "audio": "Audio"
+            },
+            "progress": {
+                "uploading": "Uploading to server",
+                "processing": "Processing video",
+                "ready": "Ready",
+                "failed": "Processing failed"
+            },
+            "actions": {
+                "draft": "Save as draft",
+                "publish": "Publish"
+            },
+            "background": {
+                "beforeUnloadWarning": "Video upload is still in progress.",
+                "uploadInProgress": "Another upload is still in progress."
+            },
+            "miniPanel": {
+                "close": "Close"
+            }
+        },
+
+        "audio": {
+            "modalCreateTitle": "Create audio",
+            "modalUploadTitle": "File upload",
+            "title": {
+                "label": "Audio title",
+                "placeholder": "Title"
+            },
+            "description": {
+                "label": "Description",
+                "placeholder": "You can write anything that may be interesting to other users"
+            },
+            "cover": {
+                "label": "Upload cover",
+                "hint": "Choose an image that will be displayed on the audio card"
+            },
+            "actions": {
+                "draft": "Save as draft",
+                "publish": "Publish"
+            }
+        }
+    },
+
+    "createArticle": {
+        "title": "Article title",
+        "description": "Description",
+        "preview": "Preview",
+        "fillRequired": "Please fill in required fields",
+        "uploadArticle": "Upload Article",
+        "requiredField": "Field is required",
+        "titlePlaceholder": "Title",
+        "descriptionPlaceholder": "You can write anything that may interest other users",
+        "previewHint": "Select an image to be shown as the article preview",
+        "next": "Next",
+        "step2": {
+            "playlist": {
+                "title": "Select playlist"
+            },
+            "access": {
+                "title": "Content access",
+                "public": "Public",
+                "private": "Private"
+            },
+            "actions": {
+                "draft": "Save as draft",
+                "publish": "Publish"
+            }
+        }
+    },
+    "selectTypeContent": {
+        "all": "All",
+        "video": "Video",
+        "clips": "Clips",
+        "articles": "Articles",
+        "music": "Music"
+    },
+
+    "labels": {
+        "publications": "publications",
+        "publications_one": "publication",
+        "publications_few": "publications",
+        "subscribers": "subscribers",
+        "subscribers_one": "subscriber",
+        "subscribers_few": "subscribers",
+        "views": "views",
+        "views_one": "view",
+        "views_few": "views",
+        "timeAgo": {
+            "justNow": "just now",
+            "ago": "ago",
+            "year": "year",
+            "year_few": "years",
+            "year_many": "years",
+            "month": "month",
+            "month_few": "months",
+            "month_many": "months",
+            "day": "day",
+            "day_few": "days",
+            "day_many": "days",
+            "hour": "hour",
+            "hour_few": "hours",
+            "hour_many": "hours",
+            "minute": "minute",
+            "minute_few": "minutes",
+            "minute_many": "minutes"
+        },
+        "numberFormat": {
+            "thousand": "K",
+            "million": "M",
+            "billion": "B"
+        }
+    }
+}

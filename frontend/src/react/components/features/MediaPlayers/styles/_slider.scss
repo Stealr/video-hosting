@@ -1,0 +1,80 @@
+// Slider mixin for media players
+@mixin player-time-slider(
+    $prefix,
+    $track-height: 4px,
+    $track-height-hover: 6px,
+    $track-background: rgba(255, 255, 255, 0.3),
+    $buffered-background: rgba(255, 255, 255, 0.5),
+    $thumb-size: 14px,
+    $brand-color: #ed3437
+) {
+    .#{$prefix}-time-slider {
+        position: relative;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        height: 20px; /* зона захвата */
+    }
+
+    .#{$prefix}-slider-track {
+        width: 100%;
+        height: $track-height;
+        background: $track-background;
+        position: relative;
+        border-radius: 2px;
+        transition: height 0.1s;
+    }
+
+    /* Увеличение при наведении */
+    .#{$prefix}-time-slider:hover .#{$prefix}-slider-track {
+        height: $track-height-hover;
+    }
+
+    .#{$prefix}-slider-track-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        border-radius: 2px;
+        width: var(--slider-fill) !important;
+    }
+
+    /* Буферизация */
+    .#{$prefix}-slider-track-fill-buffered {
+        background: $buffered-background;
+        width: var(--slider-progress) !important;
+        z-index: 1;
+    }
+
+    /* Progress indicator */
+    .#{$prefix}-slider-progress {
+        background: rgba(255, 255, 255, 0.5);
+        width: var(--slider-progress) !important;
+        z-index: 1;
+    }
+
+    /* Основной прогресс */
+    .#{$prefix}-slider-track-main {
+        background: $brand-color;
+        z-index: 2;
+    }
+
+    .#{$prefix}-slider-thumb {
+        width: $thumb-size;
+        height: $thumb-size;
+        border-radius: 50%;
+        background: $brand-color;
+        position: absolute;
+        top: 50%;
+        left: var(--slider-fill);
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.1s;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .#{$prefix}-time-slider:hover .#{$prefix}-slider-thumb,
+    .#{$prefix}-time-slider[data-dragging] .#{$prefix}-slider-thumb {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}

@@ -1,0 +1,33 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.userLibSearch {
+    position: relative;
+    max-width: 43.6rem;
+    height: 3.2rem;
+
+    input {
+        width: 100%;
+        height: 100%;
+
+        box-sizing: border-box;
+
+        padding: 0rem 2.4rem 0 0.1rem;
+
+        border: none;
+        border-bottom: 1px solid #fff;
+
+        background: none;
+        color: $white-text-field-main-text-dark;
+
+        @include f.input-medium;
+    }
+}
+
+.searchIcon {
+    position: absolute;
+    top: 50%;
+    right: 0.1rem;
+    transform: translateY(-50%);
+}

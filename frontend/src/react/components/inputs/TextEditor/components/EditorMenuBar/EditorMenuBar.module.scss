@@ -1,0 +1,56 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.editorMenuBar {
+    background-color: #6A6A6A;
+    border-radius: 1.6rem;
+    padding: 0.2rem 1.2rem;
+    box-sizing: border-box;
+    width: fit-content;
+    // height: 4.8rem;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+
+    :global {
+        svg {
+            color: #fff;
+        }
+    }
+}
+
+.controlGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.verDivLine {
+    width: 1px;
+    // height: 100%;
+    height: 2rem;
+    background-color: $grey-article-border;
+}
+
+.textEditorBtn {
+    background-color: transparent;
+    border: none;
+    padding: 0.8rem;
+
+    border-radius: 0.8rem;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #7A7A7A;
+    }
+    
+    &.is-active {
+        background-color: #8A8A8A;
+    }
+}

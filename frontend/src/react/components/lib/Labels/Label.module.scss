@@ -1,0 +1,8 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.label {
+    @include f.body-small;
+    color: $additional-text;
+}

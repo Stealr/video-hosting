@@ -1,0 +1,10 @@
+.gridContainer {
+    display: grid;
+    width: 100%;
+}
+
+.inlineGrid {
+    grid-template-rows: auto;
+    grid-auto-rows: 0;
+    overflow: hidden;
+}

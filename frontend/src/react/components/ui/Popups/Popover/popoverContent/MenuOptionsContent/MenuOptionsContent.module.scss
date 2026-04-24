@@ -1,0 +1,47 @@
+@use '@styles/typography' as *;
+@use '@styles/variables' as *;
+
+.menuContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.menuItem {
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+    box-sizing: border-box;
+    border-radius: 1rem;
+    width: 100%;
+    border: none;
+    background: none;
+    color: inherit;
+    text-align: left;
+    @include button-medium;
+
+    &:hover:not(.disabled) {
+        background-color: $tag-button-dark;
+    }
+
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.iconSm {
+    width: 1.6rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+}
+
+.iconLg {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+}

@@ -1,0 +1,55 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.adCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.2rem;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    flex-shrink: 0;
+}
+
+.adTitle {
+    @include m.wrap-text(1);
+    @include f.headline3-small;
+    margin-bottom: 4px;
+}
+
+.adChannel {
+    display: flex;
+    gap: 1rem;
+}
+
+.ad,
+.channelName {
+    @include f.body-small;
+    color: $additional-text;
+}
+
+.channelName {
+    @include m.wrap-text(1);
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+}

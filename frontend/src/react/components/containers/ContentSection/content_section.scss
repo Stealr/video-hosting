@@ -1,0 +1,30 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+
+.section-content {
+    margin-bottom: 8rem;
+
+    @include m.max-media('sm') {
+        margin-bottom: 2rem;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: 2rem;
+    }
+
+    &__see-more {
+        padding: 0 1rem;
+    }
+
+    &__title-link {
+        flex-grow: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}

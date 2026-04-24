@@ -1,0 +1,43 @@
+@use '@styles/variables' as *;
+@use 'sass:map';
+
+.portalModal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background-color: $pop-up-bg;
+    border-radius: 1.6rem;
+
+    z-index: map.get($zIndexes, 'modal');
+    
+}
+
+.modalHeader {
+    padding: 1.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &.largeHeader {
+        padding: 2rem 2.8rem;
+        border-bottom: 1px solid #fff;
+        margin-bottom: 0.8rem;
+    }
+    &.mediumHeader {
+        padding: 2rem 2.8rem;
+        margin-bottom: 0.8rem;
+    }
+    &.smallHeader {
+        padding: 1.7rem 1.7rem 0 1.7rem;
+    }
+}
+
+.closeBtn {
+    cursor: pointer;
+
+    padding: 0;
+    border: none;
+    background: none;
+}

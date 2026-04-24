@@ -1,0 +1,61 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+@use '../styles/slider' as slider;
+
+/* Обертка для аудио плеера с соотношением 1/1 */
+.vds-player-wrapper {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.8rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Специфичные стили для аудио плеера */
+.audio-player {
+    display: flex;
+    background-color: #000;
+
+    video {
+        object-fit: cover;
+    }
+}
+
+/* --- КОНТРОЛЫ ДЛЯ АУДИО (МИНИМАЛИСТИЧНЫЕ) --- */
+.audio-controls {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.audio-controls:not([data-visible]) {
+    opacity: 0;
+}
+
+.audio-controls-group {
+    padding: 1rem 1.5rem;
+    pointer-events: auto;
+}
+
+/* --- СЛАЙДЕР ВРЕМЕНИ ДЛЯ АУДИО --- */
+.audio-slider-container {
+    width: 100%;
+}
+
+// Include time slider mixin with audio-specific parameters
+@include slider.player-time-slider(
+    'audio',
+    $track-height: 3px,
+    $track-height-hover: 4px,
+    $track-background: rgba(255, 255, 255, 0.3),
+    $buffered-background: rgba(255, 255, 255, 0.4),
+    $thumb-size: 12px,
+    $brand-color: #ed3437
+);

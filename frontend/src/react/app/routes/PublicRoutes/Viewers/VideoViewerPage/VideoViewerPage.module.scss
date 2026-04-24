@@ -1,0 +1,32 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.videoViewer {
+    margin: 0 auto;
+    padding-top: 2.2rem;
+
+    display: flex;
+    gap: 3.6rem;
+
+    //TODO Вынести в переменные важные величины
+    /* Мы вычисляем максимальную ширину видео:
+       1. Берем высоту экрана (100vh).
+       2. Вычитаем место под шапку и заголовок (--header-height + --title-area-height).
+       3. Оставшееся место — это макс. высота видео.
+       4. Умножаем на (16 / 9), чтобы получить макс. ширину видео.
+       5. Прибавляем ширину сайдбара и отступы, чтобы получить общую ширину контейнера.
+    */
+    max-width: min(
+        calc(((100vh - $header-height - 11rem - 2rem) * 16 / 9) + 36.2rem + 3.6rem),
+        223rem
+    );
+
+    @media (max-width: 1120px) {
+        padding: 0;
+        gap: 2.4rem;
+
+        max-width: calc(((100vh - $header-height - 11rem - 2rem) * 16 / 9));
+        flex-direction: column;
+    }
+}

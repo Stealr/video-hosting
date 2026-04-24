@@ -1,0 +1,14 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.publicationPage {
+    max-width: 114rem;
+}
+
+.empty {
+    display: flex;
+    justify-content: center;
+    padding: 4rem 0;
+    @include f.body-medium;
+}

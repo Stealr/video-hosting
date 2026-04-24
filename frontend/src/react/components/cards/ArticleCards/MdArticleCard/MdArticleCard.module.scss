@@ -1,0 +1,60 @@
+@use '@/styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    border-radius: 1.6rem;
+    background-color: $content-blocks-dark;
+
+    box-sizing: border-box;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.2rem;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.articleInfo {
+    flex-grow: 1;
+}
+
+.channel {
+    @include f.body-small;
+    color: $white-text-field-main-text-dark;
+
+    margin-bottom: 4px;
+}
+
+.title {
+    color: $white-text-field-main-text-dark;
+    @include m.wrap-text(2);
+    @include f.headline3-small;
+
+    margin-bottom: 0.8rem;
+}
+
+.text {
+    color: $additional-text;
+    @include m.wrap-text(3);
+    @include f.body-medium;
+    line-height: 2.1rem;
+}
+
+.views {
+    @include m.max-media('xs') {
+        display: none;
+    }
+}

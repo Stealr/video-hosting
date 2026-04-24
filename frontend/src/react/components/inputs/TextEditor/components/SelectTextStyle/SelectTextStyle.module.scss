@@ -1,0 +1,77 @@
+@use '@styles/typography' as f;
+@use '@styles/variables' as *;
+
+.select {
+    :global {
+        .select__control {
+            background: none;
+            width: 21rem;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border: none;
+            box-shadow: none;
+            cursor: pointer;
+
+            @include f.button-medium-regular;
+        }
+
+        .select__single-value,
+        .select__placeholder {
+            color: $white-text-field-main-text-dark;
+        }
+
+        .select__value-container {
+            padding: 0;
+        }
+
+        .select__indicator-separator {
+            display: none;
+        }
+
+        .select__dropdown-indicator {
+            padding: 0;
+            svg {
+                width: 2.4rem;
+                height: 2.4rem;
+                fill: $white-text-field-main-text-dark;
+            }
+        }
+
+        .select__menu {
+            background-color: $pop-up-bg;
+            width: 21.7rem;
+            padding: 1.2rem 1rem;
+            border-radius: 1.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .select__menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .select__option {
+            color: $white-text-field-main-text-dark;
+            padding: 1rem;
+            cursor: pointer;
+
+            @include f.body-medium;
+
+            &:hover {
+                background-color: $tag-button-dark;
+                border-radius: 0.8rem;
+            }
+            &--is-selected {
+                background-color: transparent;
+                border-radius: 0.8rem;
+            }
+            &--is-focused {
+                background-color: $pop-up-bg;
+            }
+        }
+    }
+}

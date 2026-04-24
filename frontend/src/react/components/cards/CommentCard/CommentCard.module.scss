@@ -1,0 +1,62 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.сommentCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.userInfoContainer {
+    display: flex;
+    align-items: stretch;
+    gap: 1.6rem;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.comment {
+    @include f.body-large;
+}
+
+.interactions {
+    display: flex;
+    gap: 1.6rem;
+}
+
+.replyBtn {
+    border: none;
+    background: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 1rem;
+
+    @include f.body-large;
+}
+
+.compact {
+    .username {
+        @include f.body-small;
+    }
+
+    .comment {
+        @include f.body-small;
+    }
+
+    .userInfo {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.6rem;
+    }
+}

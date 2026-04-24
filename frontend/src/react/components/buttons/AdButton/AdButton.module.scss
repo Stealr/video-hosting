@@ -1,0 +1,27 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.adBtn {
+    border-radius: 4rem;
+    border: 1px solid transparent;
+    height: 3.6rem;
+    width: 100%;
+    @include f.button-small;
+    transition: background-color 0.3s ease;
+
+    &.primary {
+        color: $adv-button-text;
+        background-color: $adv-button-bg;
+
+        &:hover {
+            background-color: $hovering-adv-button-bg;
+        }
+    }
+
+    &.secondary {
+        color: $white-text-field-main-text-dark;
+        border: 1px solid $white-text-field-main-text-dark;
+        background-color: transparent;
+    }
+}

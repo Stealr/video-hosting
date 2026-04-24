@@ -1,0 +1,49 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    cursor: pointer;
+}
+
+.image {
+    border-radius: 1.2rem;
+    aspect-ratio: 25/36;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.bottom {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.title {
+    color: $white-text-field-main-text-dark;
+    margin: 0;
+
+    @include m.wrap-text(2);
+    @include f.headline3-small;
+}
+
+.views {
+    color: $additional-text;
+    @include f.body-small;
+}

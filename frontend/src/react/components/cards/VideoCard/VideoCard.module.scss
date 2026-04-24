@@ -1,0 +1,55 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.VideoCard {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.2rem;
+    object-fit: cover;
+    overflow: hidden;
+    display: block;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+}
+
+.bottomLink {
+    flex-grow: 1;
+}
+
+.content {
+    display: flex;
+}
+
+.avatar {
+    margin-right: 1.2rem;
+    flex-shrink: 0;
+}
+
+.info {
+    min-width: 0;
+}
+
+.title {
+    @include m.wrap-text(2);
+    @include f.headline3-small;
+}
+
+.channel {
+    color: $additional-text;
+    padding-top: 0.8rem;
+    padding-bottom: 0.4rem;
+    @include f.body-small;
+    @include m.wrap-text(1);
+}

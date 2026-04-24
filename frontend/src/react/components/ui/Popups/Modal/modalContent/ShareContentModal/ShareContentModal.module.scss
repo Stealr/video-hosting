@@ -1,0 +1,11 @@
+.shareModal {
+    padding: 0 2.8rem 3.6rem 2.8rem;
+    width: min(41rem, 100vw - var(--fields-offset) * 2);
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    box-sizing: border-box;
+}
+

@@ -1,0 +1,40 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.channelInfoBar {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+
+    &.flexStart {
+        justify-content: flex-start;
+    }
+
+    &.flexBetween {
+        justify-content: space-between;
+    }
+}
+
+.channelDetails {
+    display: flex;
+    align-items: center;
+    // flex-direction: column;
+    gap: 1.2rem;
+}
+
+.channelText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.channelName {
+    @include f.headline3-small;
+    color: $white-text-field-main-text-dark;
+}
+
+.subscriberCount {
+    @include f.body-small;
+    color: $additional-text;
+}

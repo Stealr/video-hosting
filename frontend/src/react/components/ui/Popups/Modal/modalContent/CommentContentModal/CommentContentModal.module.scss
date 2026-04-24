@@ -1,0 +1,9 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.commentBlock {
+    width: 44.8rem;
+    height: calc(100vh - #{$header-height} - #{$top-offset} - #{$bottom-offset});
+    box-sizing: border-box;
+}

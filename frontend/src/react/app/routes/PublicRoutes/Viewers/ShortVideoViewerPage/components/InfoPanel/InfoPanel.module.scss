@@ -1,0 +1,59 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.infoColumn {
+    max-width: 36rem;
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+
+    &.mobile {
+        gap: 0.8rem;
+
+        .channelTitle {
+            font-size: 1.4rem;
+        }
+
+        .videoTitle {
+            font-size: 1.4rem;
+        }
+
+        .channelRow {
+            gap: 0.4rem;
+        }
+    }
+}
+
+.channelRow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.channelInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.channelTitle {
+    font-size: 1.6rem;
+    @include m.wrap-text(1);
+}
+
+.videoTitle {
+    @include m.wrap-text(1);
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.description {
+    @include f.body-small;
+    color: $transparency-main-text-dark;
+}
+
+.subscribeButton {
+    background-color: $red-hovering-tag-button-dark;
+}

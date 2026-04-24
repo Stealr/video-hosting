@@ -1,0 +1,154 @@
+@use './variables' as *;
+@use './typography' as f;
+@use './mixins' as m;
+
+html {
+    font-size: var(--global-scale);
+
+    // &.lock-scroll {
+    //     overflow: hidden;
+    //     scrollbar-gutter: stable;
+    // }
+}
+
+body {
+    // @include f.body1-medium;
+    background-color: $background-dark;
+    color: $white-text-field-main-text-dark;
+}
+
+body.sidebar-expanded {
+    --sidebar-width: 20rem;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.content {
+    margin-left: var(--sidebar-width);
+    padding-top: $header-height;
+
+    &.mobileView {
+        margin-left: 0;
+    }
+
+    &.offsets-padding {
+        padding: calc($header-height + $top-offset) var(--fields-offset) $bottom-offset var(--fields-offset);
+    }
+}
+
+// На странице видео контент не сдвигается, сайдбар наезжает поверх
+body:has([class*="videoViewer"]) .content:not(.mobileView) {
+    margin-left: $sidebar-width;
+}
+
+input {
+    outline: none;
+}
+
+button,
+textarea {
+    outline: none;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    @include f.headline1-large;
+}
+h2 {
+    @include f.headline2-medium;
+}
+h3 {
+    @include f.headline3-small;
+}
+
+.icon {
+    color: white;
+}
+
+.iconBtn {
+    border: none;
+    background: none;
+    padding: 0;
+
+    &:focus-visible {
+        outline: 1px solid $white-text-field-main-text-dark;
+    }
+}
+
+// Шрифты для использования --- (НЕ ИСПОЛЬЗУЕТСЯ) ---
+.headline1-large-f {
+    @include f.headline1-large;
+}
+
+.headline2-medium-f {
+    @include f.headline2-medium;
+}
+
+.headline3-small-f {
+    @include f.headline3-small;
+}
+
+.button-small-f {
+    @include f.button-small;
+}
+
+.button-medium-regular-f {
+    @include f.button-medium-regular;
+}
+
+.button-medium-f {
+    @include f.button-medium;
+}
+
+.button-large-f {
+    @include f.button-large;
+}
+
+.body-small-f {
+    @include f.body-small;
+}
+
+.body-large-f {
+    @include f.body-large;
+}
+
+.body-medium-f {
+    @include f.body-medium;
+}
+
+.link-small-f {
+    @include f.link-small;
+}
+
+.input-medium-f {
+    @include f.input-medium;
+}
+
+.input-small-f {
+    @include f.input-small;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f100;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $scrollbar-dark;
+    border-radius: 7px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}

@@ -1,0 +1,86 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.embla {
+    position: relative;
+    width: 100%;
+}
+
+.embla__viewport {
+    overflow: hidden;
+}
+
+.embla__container {
+    display: flex;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -khtml-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    margin-left: calc(var(--gap, 1.6rem) * -1);
+}
+
+.embla__slide {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding-left: var(--gap, 1.6rem);
+
+    @if --slides-per-view == 'auto' {
+        width: auto;
+    } @else {
+        width: calc((100% / var(--slides-per-view, 1)) - var(--gap, 1.6rem));
+    }
+}
+
+.embla__button {
+    appearance: none;
+    background-color: $tag-button-dark;
+    touch-action: manipulation;
+    display: inline-flex;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    z-index: 1;
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+
+    transition: all 0.2s ease;
+
+    &:disabled {
+        cursor: default;
+        pointer-events: none;
+        opacity: 0;
+    }
+}
+
+.embla__button__svg {
+    color: $white-text-field-main-text-dark;
+}
+
+.embla__button_prev {
+    left: 0px;
+
+    .embla__button__svg {
+        transform: rotate(180deg) translateX(2px);
+    }
+}
+
+.embla__button_next {
+    right: 0;
+
+    .embla__button__svg {
+        transform: translateX(2px);
+    }
+}

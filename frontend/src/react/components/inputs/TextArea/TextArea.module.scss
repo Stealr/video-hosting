@@ -1,0 +1,22 @@
+@use '@styles/variables' as *;
+@use '@styles/typography' as f;
+
+.textarea {
+    @include f.body-small;
+    // width: 100%;
+    // width: 91.2rem;
+    height: 12.4rem;
+    padding: 1rem;
+    background-color: $tag-button-dark;
+    border: none;
+    border-radius: 1.6rem;
+    color: $white-text-field-main-text-dark;
+    resize: none;
+    cursor: text;
+
+    box-sizing: border-box;
+
+    &::placeholder {
+        color: $grey-article-border;
+    }
+}

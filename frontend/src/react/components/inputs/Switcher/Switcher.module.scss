@@ -1,0 +1,48 @@
+@use '@styles/variables' as *;
+
+.switcher {
+    display: inline-block;
+    cursor: pointer;
+    width: 3.4rem;
+    height: 1.4rem;
+    position: relative;
+
+    &.disabled {
+        opacity: 0.6;
+    }
+}
+
+.input {
+    display: none;
+
+    &:checked + .slider {
+        background-color: rgba($tag-button-dark, 0.5);
+
+        &::before {
+            transform: translateX(1.6rem);
+            background-color: #5083fc;
+        }
+    }
+}
+
+.slider {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: $tag-button-dark;
+    border-radius: 1rem;
+    transition: background-color 0.2s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 2rem;
+        height: 2rem;
+        top: -0.3rem;
+        left: 0;
+        background-color: $white-text-field-main-text-dark;
+        border-radius: 50%;
+        transition: transform 0.2s;
+    }
+}

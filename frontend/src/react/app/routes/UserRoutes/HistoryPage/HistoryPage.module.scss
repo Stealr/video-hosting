@@ -1,0 +1,17 @@
+.title {
+    margin-bottom: 2.8rem;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+
+    margin-bottom: 4rem;
+}
+
+.emptyMessage {
+    text-align: center;
+    font-size: 1.125rem;
+    margin-top: 4rem;
+}

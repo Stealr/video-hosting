@@ -1,0 +1,13 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.contentFrame {
+    background-color: $pop-up-bg;
+    border-radius: 2rem;
+    padding: 3rem;
+
+    @include m.max-media('xl') {
+        padding: 2rem;
+    }
+}

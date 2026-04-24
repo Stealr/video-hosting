@@ -1,0 +1,18 @@
+@use '@styles/variables' as *;
+@use '@styles/typography' as f;
+
+.input {
+    @include f.body-small;
+    width: 41.4rem;
+    height: 4rem;
+    padding: 0.8rem 1rem;
+    background-color: $tag-button-dark;
+    border: none;
+    border-radius: 1.2rem;
+    color: $grey-article-border !important;
+    box-sizing: border-box;
+
+    &::placeholder {
+        color: $grey-article-border;
+    }
+}

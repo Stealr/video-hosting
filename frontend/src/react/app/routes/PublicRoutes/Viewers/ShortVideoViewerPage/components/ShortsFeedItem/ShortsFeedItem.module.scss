@@ -1,0 +1,95 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.uiHidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.shortViewer {
+    position: relative;
+
+    margin-top: -2rem;
+    display: flex;
+    gap: 5.2rem;
+    height: calc(100vh - #{$header-height} - #{$top-offset} - #{$bottom-offset});
+
+    @include m.max-media('xl') {
+        gap: 2.5rem;
+
+        &.commentsOpen {
+            .infoPanel {
+                display: none;
+            }
+
+            .videoColumn {
+                margin-right: 35vw;
+            }
+        }
+    }
+}
+
+.infoPanel {
+    position: absolute;
+    bottom: 0;
+    left: 2rem;
+    transition: opacity 0.2s ease;
+}
+
+.infoPanelInner {
+    display: flex;
+    height: 100%;
+
+    @include m.max-media('xl') {
+        display: none;
+    }
+}
+
+.videoColumn {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex: 1 0 auto;
+    height: 100%;
+    margin-right: -6.4rem;
+
+    @include m.max-media('lmd') {
+        gap: 1rem;
+        margin-right: -5.4rem;
+    }
+}
+
+.playerWrapper {
+    position: relative;
+}
+
+.infoPanelMobile {
+    display: none;
+    transition: opacity 0.2s ease;
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+
+    width: 100%;
+
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    border-bottom-left-radius: 1.8rem;
+    border-bottom-right-radius: 1.8rem;
+    pointer-events: none;
+
+    @include m.max-media('xl') {
+        display: block;
+    }
+}
+
+.infoPanelInnerMob {
+    padding: 4rem 1.5rem 4rem 1.5rem;
+}
+
+.actionPanel {
+    transition: opacity 0.2s ease;
+}

@@ -1,0 +1,25 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.searchResults {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.searchItem {
+    @include f.body-medium;
+
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+
+    border-radius: 1.2rem;
+
+    padding: 1rem 1.2rem;
+
+    &:hover {
+        background-color: $tag-button-dark;
+    }
+}

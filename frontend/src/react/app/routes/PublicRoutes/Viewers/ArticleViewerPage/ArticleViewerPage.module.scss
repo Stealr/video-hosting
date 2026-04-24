@@ -1,0 +1,23 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.articleViewerPage {
+    display: flex;
+    gap: 1.2rem;
+
+    justify-content: center;
+}
+
+.mainContent {
+    max-width: 89rem;
+}
+
+.navigation {
+    min-width: 26.3rem;
+    flex-basis: 38rem;
+
+    @include m.max-media('lmd') {
+        display: none;
+    }
+}

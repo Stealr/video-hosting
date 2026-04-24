@@ -1,0 +1,41 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.commentBlock {
+    background-color: $pop-up-bg;
+    // padding: 2rem;
+    border-radius: 1.6rem;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+.commentBlockHeader {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 2rem 0 2rem;
+    
+}
+
+.commentCount {
+    color: $grey-article-border;
+}
+
+.commentList {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+
+    flex-grow: 1;
+
+    overflow-y: auto;
+    padding: 2rem 1.6rem 2rem 2rem;
+}
+
+.commentInput {
+    padding: 0 2rem 2rem 2rem;
+}

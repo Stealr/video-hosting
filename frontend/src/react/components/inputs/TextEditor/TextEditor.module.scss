@@ -1,0 +1,36 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+@use '@styles/article-ui' as a;
+
+.textEditor {
+    // max-width: 86.2rem;
+
+    :global {
+        .tiptap {
+            @include a.article-content-styles();
+            overflow-y: auto;
+            height: calc(100vh - 25rem);
+            padding: 1.6rem;
+            border-radius: 1.6rem;
+
+            background-color: #6A6A6A;
+            overscroll-behavior-y: contain;
+
+            &:focus-within {
+                outline: none;
+            }
+            
+            p.is-editor-empty:first-child::before,
+            p.is-empty:first-child::before {
+                content: attr(data-placeholder);
+                color: $grey-article-border;
+                @include f.body-medium;
+                pointer-events: none;
+                height: 0;
+                float: left;
+                white-space: nowrap;
+            }
+        }
+    }
+}

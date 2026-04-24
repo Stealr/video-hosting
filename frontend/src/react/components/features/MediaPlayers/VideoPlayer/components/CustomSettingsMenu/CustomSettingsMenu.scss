@@ -1,0 +1,158 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+/* --- МЕНЮ (POPUP) --- */
+.vds-menu {
+    position: relative;
+}
+
+/* Контейнер выпадающего меню */
+.vds-menu-items {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    z-index: 100;
+    animation: vds-fade-in 0.2s ease-out;
+    height: fit-content;
+}
+
+.vds-menu-items[data-open='false'],
+.vds-menu-items:not([data-open]) {
+    display: none;
+}
+
+.vds-radio-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.vds-menu-separator {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 4px 0;
+}
+
+/* Пункт меню */
+.vds-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    cursor: pointer;
+    color: #eee;
+    border-radius: 0.4rem;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.vds-menu-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Раздвигаем название и подсказку/стрелку */
+.vds-menu-item-label {
+    flex: 1;
+}
+
+.vds-menu-item-right {
+    display: flex;
+    align-items: center;
+}
+
+.vds-menu-item-hint {
+    opacity: 0.7;
+    font-size: 1.2rem;
+    margin-right: 0.4rem;
+}
+
+.vds-menu-item-arrow {
+    width: 16px;
+    height: 16px;
+    opacity: 0.5;
+}
+
+/* Иконка галочки (показываем только если пункт выбран) */
+.vds-icon-check {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    opacity: 0;
+}
+
+/* Атрибут data-checked вешает сам Vidstack на Menu.Radio */
+.vds-menu-item[data-checked] .vds-icon-check {
+    opacity: 1;
+}
+
+.vds-tooltip-content {
+    position: absolute;
+    bottom: 50px;
+    padding: 4px 8px;
+    height: fit-content;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.vds-tooltip-content[data-visible='false'],
+.vds-tooltip-content:not([data-visible]) {
+    display: none;
+}
+
+.vds-menu-popup {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    bottom: 50px; /* Отступ снизу */
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+
+@keyframes vds-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vds-label {
+    flex-grow: 1;
+}
+
+.vds-hint {
+    opacity: 0.6;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+.vds-check-icon {
+    width: 14px;
+    margin-right: 8px;
+    opacity: 0;
+}
+
+.vds-menu-item[data-checked] .vds-check-icon {
+    opacity: 1;
+}
+

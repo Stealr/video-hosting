@@ -1,0 +1,52 @@
+@use '@/styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.adInlineCard {
+    // width: 60rem;
+    // height: 18.8rem;
+    border-radius: 1.6rem;
+    padding: 1.2rem;
+    box-sizing: border-box;
+    background-color: $content-blocks-dark;
+    display: flex;
+    gap: 1.2rem;
+}
+
+.thumb {
+    width: 12.4rem;
+    border-radius: 1.2rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    aspect-ratio: 31 / 25;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.title {
+    @include m.wrap-text(1);
+    margin-bottom: 0.4rem
+}
+
+.adUrl {
+    @include f.body-small;
+    @include m.wrap-text(1);
+    color: $additional-text;
+}
+
+.menu {
+    display: flex;
+    align-items: end;
+}

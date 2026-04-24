@@ -1,0 +1,26 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+@use 'sass:map';
+
+.nav-tags {
+    position: fixed;
+    top: $header-height;
+    left: var(--sidebar-width);
+    z-index: map.get($zIndexes, 'nav-tags');
+
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: calc(100% - var(--sidebar-width));
+    background-color: $content-blocks-dark;
+    padding: 2rem var(--fields-offset) 0.8rem var(--fields-offset);
+
+    box-sizing: border-box;
+
+
+    @include m.max-media('mobile') {
+        left: 0;
+        max-width: 100%;
+    }
+}

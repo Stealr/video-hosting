@@ -1,0 +1,89 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.contentFrames {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+
+    @include m.max-media('lg') {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    @include m.max-media('md') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.frameIcon {
+    text-align: center;
+    margin-bottom: 4.8rem;
+}
+
+.createFrame {
+    grid-row: span 2;
+}
+
+.createLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    @include f.button-medium;
+}
+
+.createLink {
+    padding: 1.3rem 1.2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    background: none;
+    border: none;
+    color: $white-text-field-main-text-dark;
+
+    @include f.button-medium-regular;
+}
+
+.linkHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.statItem {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0.8rem 0.8rem 1.6rem;
+}
+
+.statLabel {
+    @include f.body-medium;
+}
+
+.statValue {
+    @include f.button-medium;
+    padding: 0.6rem 1rem;
+    border-radius: 1.2rem;
+    background-color: #6a6a6a;
+}
+
+.betaVersion {
+    color: #afb0b0;
+    @include f.body-small;
+}
+
+.monetizationHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 7rem;
+}

@@ -1,0 +1,58 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.radioButton {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    gap: 1.6rem;
+
+    &__label {
+        @include f.body-medium;
+        color: $white-text-field-main-text-dark;
+    }
+}
+
+.radioButton input {
+    display: none;
+}
+
+.radioButton__mark {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid #d1d1d6;
+    border-radius: 50%;
+    position: relative;
+    transition: border-color 0.2s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.radioButton input:checked + .radioButton__mark {
+    border-color: $white-text-field-main-text-dark;
+}
+
+.radioButton input:checked + .radioButton__mark::after {
+    content: '';
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: $white-text-field-main-text-dark;
+}
+
+.radioButton:hover .radioButton__mark {
+    border-color: $transparency-main-text-dark;
+}
+
+.radioButton input:checked + .radioButton__mark {
+    border-color: $transparency-main-text-dark;
+}
+
+.radioButton:hover input:checked + .radioButton__mark::after {
+    background-color: $transparency-main-text-dark;
+}

@@ -1,0 +1,17 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.daySection {
+    margin-bottom: 4rem;
+}
+
+.dayLabel {
+    margin-bottom: 3.2rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+}

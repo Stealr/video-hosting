@@ -1,0 +1,14 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.separator {
+    margin: 0 0.4rem;
+    color: #afb0b0;
+}

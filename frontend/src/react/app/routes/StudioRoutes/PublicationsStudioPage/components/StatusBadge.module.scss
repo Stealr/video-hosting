@@ -1,0 +1,19 @@
+@use '@styles/variables' as *;
+@use '@styles/typography' as f;
+
+.badge {
+    padding: 0.5rem 0.8rem;
+    border-radius: 2rem;
+}
+
+.success {
+    background-color: #1a932e;
+}
+
+.warning {
+    background-color: #e2b133;
+}
+
+.danger {
+    background-color: #e65f2b;
+}

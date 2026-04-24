@@ -1,0 +1,25 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.previews {
+    margin-bottom: 1.8rem;
+}
+
+.previewImage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.9rem;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.title {
+    @include f.body-small;
+    margin-bottom: 0.6rem;
+}
+
+.accessType {
+    @include f.body-small;
+    color: $additional-text;
+}

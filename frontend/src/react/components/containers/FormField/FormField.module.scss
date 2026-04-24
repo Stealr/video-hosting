@@ -1,0 +1,17 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.group {
+    margin-bottom: 2.4rem;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.groupName {
+    @include f.body-medium;
+    color: $white-text-field-main-text-dark;
+
+    margin-bottom: 0.8rem;
+}

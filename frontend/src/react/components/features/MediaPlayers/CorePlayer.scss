@@ -1,0 +1,323 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+@use './styles/slider' as slider;
+@use './styles/center-icon';
+
+.vds-player-wrapper {
+    // aspect-ratio: 16 / 9;
+
+    border-radius: 1.8rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- БАЗА --- */
+.vds-player {
+    @include f.body-small;
+    position: relative;
+    overflow: hidden;
+    color: #eee;
+
+    width: 100%;
+    height: 100%;
+
+        background-color: black;
+            display: flex;
+    align-items: center;
+    justify-content: center;
+
+    --brand-color: #ed3437;
+
+    &.video-loading {
+        background-color: #000;
+    }
+
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .vds-poster {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    [data-media-provider] {
+        flex-grow: 1;
+    }
+}
+
+/* Принудительное скрытие курсора, когда контролы автоскрыты */
+.vds-player.cursor-hidden,
+.vds-player.cursor-hidden * {
+    cursor: none !important;
+}
+
+.vds-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* --- СУБТИТРЫ --- */
+.vds-captions {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    max-width: 80rem;
+    padding: 0.2rem 1.2rem;
+
+    text-align: center;
+    pointer-events: none;
+
+    font-size: 2rem;
+    line-height: 1.4;
+
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+
+    &[aria-hidden='false'] {
+        display: block;
+    }
+
+    // Скрыть если нет текста
+    &:empty,
+    &:has(> :empty) {
+        display: none !important;
+    }
+}
+
+/* --- КОНТРОЛЫ (LAYOUT) --- */
+.vds-controls {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.vds-controls:not([data-visible]) {
+    opacity: 0;
+    cursor: none;
+}
+
+.vds-controls-group.bottom {
+    padding: 1rem 1.5rem;
+
+    @include m.max-media('mobile') {
+        padding: 0.5rem 0.9rem;
+    }
+}
+
+.vds-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.vds-controls-left,
+.vds-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- КНОПКИ --- */
+.vds-button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    padding: 0.8rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    box-sizing: border-box;
+
+    transition: background-color 0.2s ease;
+
+    @include m.max-media('mobile') {
+        width: 3.2rem;
+        height: 3.2rem;
+        padding: 0.6rem;
+    }
+}
+.vds-button:hover {
+    background: rgba(124, 124, 124, 0.3);
+}
+.vds-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Логика показа иконок Play/Pause */
+.vds-pause-icon,
+.vds-fs-exit-icon {
+    display: none;
+}
+.vds-player[data-playing] .vds-play-icon {
+    display: none;
+}
+.vds-player[data-playing] .vds-pause-icon {
+    display: block;
+}
+
+.vds-player[data-fullscreen] .vds-fs-enter-icon {
+    display: none;
+}
+.vds-player[data-fullscreen] .vds-fs-exit-icon {
+    display: block;
+}
+
+/* Логика показа иконок громкости */
+.vds-button[data-media-mute-button] .vds-mute-icon,
+.vds-button[data-media-mute-button] .vds-volume-high-icon,
+.vds-button[data-media-mute-button] .vds-volume-low-icon {
+    display: none;
+}
+
+/* Показываем mute icon когда data-state="muted" */
+.vds-button[data-media-mute-button][data-state='muted'] .vds-mute-icon {
+    display: block;
+}
+
+/* Показываем low icon когда data-state="low" */
+.vds-button[data-media-mute-button][data-state='low'] .vds-volume-low-icon {
+    display: block;
+}
+
+/* Показываем high icon когда data-state="high" */
+.vds-button[data-media-mute-button][data-state='high'] .vds-volume-high-icon {
+    display: block;
+}
+
+/* Логика показа иконок субтитров */
+.vds-cc-on-icon {
+    display: none;
+}
+
+.vds-player[data-captions] .vds-cc-icon {
+    display: none;
+}
+
+.vds-player[data-captions] .vds-cc-on-icon {
+    display: block;
+}
+
+/* --- СЛАЙДЕРЫ (TIME & VOLUME) --- */
+.vds-slider-container {
+    width: 100%;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+// Include time slider mixin
+@include slider.player-time-slider(
+    'vds',
+    $track-height: 4px,
+    $track-height-hover: 6px,
+    $track-background: rgba(31, 31, 31, 0.4),
+    $buffered-background: rgba(255, 255, 255, 0.5),
+    $thumb-size: 14px,
+    $brand-color: #ed3437
+);
+
+/* Volume slider specific styles */
+.vds-volume-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    height: 20px;
+    width: 0px;
+    overflow: hidden;
+    transition: width 0.2s;
+    margin-left: -5px;
+}
+
+.vds-volume-slider .vds-slider-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(31, 31, 31, 0.4);
+    position: relative;
+    border-radius: 2px;
+}
+
+.vds-volume-slider .vds-slider-track-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 2px;
+    width: var(--slider-fill) !important;
+}
+
+.vds-volume-slider .vds-slider-track-main {
+    background: var(--brand-color);
+    z-index: 2;
+}
+
+.vds-volume-slider .vds-slider-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--brand-color);
+    position: absolute;
+    top: 50%;
+    left: var(--slider-fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.1s;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.vds-volume-slider:hover .vds-slider-thumb,
+.vds-volume-slider[data-dragging] .vds-slider-thumb {
+    transform: translate(-50%, -50%) scale(1);
+}
+/* Показываем слайдер громкости при наведении на контейнер громкости */
+.vds-volume-container:hover .vds-volume-slider {
+    width: 80px;
+    margin-left: 5px;
+}
+.vds-volume-container {
+    display: flex;
+    align-items: center;
+}
+
+/* --- ВРЕМЯ --- */
+.vds-time-group {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    height: 3.2rem;
+    padding: 0 1rem;
+    border-radius: 0.4rem;
+}
+.vds-time-divider {
+    margin: 0 4px;
+    color: #aaa;
+}
+
+.audio-poster {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+}

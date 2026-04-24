@@ -1,0 +1,14 @@
+@use '@styles/variables' as *;
+
+.button {
+    width: 4.4rem;
+    height: 4rem;
+    background-color: $scrollbar-dark;
+    border-radius: 1.2rem;
+    padding: 0.8rem 1rem;
+
+    :global(svg) {
+        width: 2.4rem !important;
+        height: 2.4rem !important;
+    }
+}

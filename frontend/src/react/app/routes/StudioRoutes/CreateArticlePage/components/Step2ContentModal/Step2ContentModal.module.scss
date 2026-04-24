@@ -1,0 +1,21 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.step2ContentModal {
+    padding: 2.8rem;
+
+    width: min(70rem, 100vw - var(--fields-offset) * 2);
+    box-sizing: border-box;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.radioBtns {
+    display: flex;
+    gap: 1.6rem;
+}

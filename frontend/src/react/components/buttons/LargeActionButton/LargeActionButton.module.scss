@@ -1,0 +1,57 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.LargeActionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    min-width: 10.4rem;
+
+    border: none;
+    color: $white-text-field-main-text-dark;
+    height: 4rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    @include f.button-small;
+
+    &.border16 {
+        border-radius: 1.6rem;
+    }
+    &.border50 {
+        border-radius: 5rem;
+    }
+
+    &.compact {
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+    }
+    &.full-width {
+        width: 100%;
+    }
+
+    &.greyLight {
+        background-color: $grey-article-border;
+
+        &:hover {
+            background-color: $hovering-reg-button;
+        }
+    }
+    &.greyDark {
+        background-color: hsla(0, 0%, 42%, 1);
+
+        &:hover {
+            background-color: hsla(0, 0%, 42%, 0.5);
+        }
+    }
+    &.red {
+        background-color: $red-hovering-tag-button-dark;
+
+        &:hover {
+            background-color: $hovering-red-button;
+        }
+    }
+}

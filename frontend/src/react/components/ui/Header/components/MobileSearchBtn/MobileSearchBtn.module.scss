@@ -1,0 +1,15 @@
+.mobileSearchBtn {
+    border: none;
+    background: none;
+    padding: 0.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+    }
+}

@@ -1,0 +1,40 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.videoPlayerAnTitle {
+    display: flex;
+    flex-direction: column;
+    // gap: 1.8rem;
+
+    // height: calc(100vh - $header-height - 2.2rem);
+}
+
+.videoSection {
+    min-width: 0;
+    width: 100%;
+    // max-width: calc(100vw - $sidebar-width - (var(--fields-offset) * 2) - 3.6rem - 35.2rem);
+    aspect-ratio: 16 / 9;
+    max-width: calc(100vw - $sidebar-width - (2.3rem * 2) - 3.6rem - 36.2rem);
+    max-height: calc((100vw - $sidebar-width - (2.3rem * 2) - 3.6rem - 36.2rem) * 9 / 16);
+
+    @media (max-width: 1120px) {
+        max-width: calc(100vw - $sidebar-width - (2.3rem * 2));
+        max-height: calc((100vw - $sidebar-width - (2.3rem * 2)) * 9 / 16);
+    }
+
+    @include m.max-media('mobile') {
+        max-width: calc(100vw - (var(--fields-offset) * 2));
+        max-height: calc((100vw - (var(--fields-offset) * 2)) * 9 / 16);
+    }
+}
+
+.videoDetails {
+    margin-top: 1.8rem;
+}
+
+.title {
+    @include f.headline2-medium;
+    color: $white-text-field-main-text-dark;
+    margin-bottom: 1rem;
+}

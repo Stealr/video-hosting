@@ -1,0 +1,49 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.naomiBtn {
+    position: relative;
+    border: none;
+    border-radius: 2.7rem;
+    background: none;
+    overflow: hidden;
+
+    width: 4.2rem;
+    height: 3.2rem;
+
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 4.2rem;
+        height: 4.2rem;
+        border-radius: 2.7rem;
+        background: $naomi-ai-radial-gradient;
+        z-index: -1;
+    }
+
+    &.naomi::before {
+        animation: gradientRotation 1.5s ease-in-out;
+    }
+
+    svg {
+        color: #fff;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@keyframes gradientRotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

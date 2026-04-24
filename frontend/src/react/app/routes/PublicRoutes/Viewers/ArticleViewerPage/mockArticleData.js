@@ -1,0 +1,87 @@
+export const mockArticleData = {
+    id: 'article123',
+    title: 'Как стать успешным разработчиком в 2025 году',
+    description: '<p><strong>Полное руководство</strong> по карьерному росту в IT. Советы от экспертов, необходимые навыки и стратегии.</p>',
+    content: '<h1>Заголовок 1 очень интересный</h1><p>какой то текст</p><ul><li><p>точка</p></li><li><p>точка</p></li><li><p>точка</p></li></ul><p><br class="ProseMirror-trailingBreak"></p><p><u>круто</u></p><h2>Это подзаголовок</h2><blockquote><p>интересная цитата</p><p>да</p></blockquote><h1>Ещё один заголовок</h1><p>текст</p><p><br class="ProseMirror-trailingBreak"></p><p><br class="ProseMirror-trailingBreak"></p>',
+    thumbnailUrl: 'https://picsum.photos/1080/800',
+    publishedAt: '2025-12-01T10:00:00Z',
+    views: 56789,
+    likes: 2345,
+    dislikes: 45,
+    commentsCount: 156,
+    tags: ['разработка', 'карьера', 'IT', 'обучение'],
+    author: {
+        id: 'author456',
+        name: 'Анна Кодер',
+        avatarUrl: 'https://picsum.photos/200',
+        subscribers: 15400,
+        isVerified: true,
+    },
+    relatedArticles: [
+        {
+            id: 'relArt1',
+            title: 'ТОП-10 фреймворков для веб-разработки',
+            thumbnailUrl: 'https://picsum.photos/1080/800',
+            author: {
+                id: 'author321',
+                name: 'TechWriter',
+                avatarUrl: 'https://picsum.photos/200',
+            },
+            views: 32000,
+        },
+        {
+            id: 'relArt2',
+            title: 'Как подготовиться к техническому интервью',
+            thumbnailUrl: 'https://picsum.photos/1080/800',
+            author: {
+                id: 'author654',
+                name: 'InterviewPro',
+                avatarUrl: 'https://picsum.photos/200',
+            },
+            views: 41000,
+        },
+    ],
+    comments: [
+        {
+            id: 'cmtArt1',
+            author: {
+                id: 'userArt1',
+                name: 'Сергей',
+                avatarUrl: 'https://picsum.photos/200',
+                isVerified: false,
+            },
+            text: 'Отличная статья! Много полезных советов.',
+            publishedAt: '2025-12-02T12:00:00Z',
+            likes: 20,
+            dislikes: 1,
+            replies: [
+                {
+                    id: 'cmtArt1-1',
+                    author: {
+                        id: 'userArt2',
+                        name: 'Елена',
+                        avatarUrl: 'https://picsum.photos/200',
+                        isVerified: false,
+                    },
+                    text: 'Согласна, особенно про open-source.',
+                    publishedAt: '2025-12-02T13:00:00Z',
+                    likes: 3,
+                },
+            ],
+        },
+        {
+            id: 'cmtArt2',
+            author: {
+                id: 'userArt3',
+                name: 'Максим',
+                avatarUrl: 'https://picsum.photos/200',
+                isVerified: true,
+            },
+            text: 'А какие курсы вы рекомендуете для начинающих?',
+            publishedAt: '2025-12-03T09:00:00Z',
+            likes: 8,
+            dislikes: 0,
+            replies: [],
+        },
+    ],
+};

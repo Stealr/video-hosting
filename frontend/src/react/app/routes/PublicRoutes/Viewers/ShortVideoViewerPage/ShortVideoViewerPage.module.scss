@@ -1,0 +1,68 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.shortVideoViewerPage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: calc(100vh - $header-height);
+}
+
+.shortsFeed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    box-sizing: border-box;
+
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.wrapperShortItem {
+    height: calc(100vh - $header-height);
+    scroll-snap-align: center;
+
+    margin-top: 2rem;
+
+    &:first-child {
+        padding-top: $top-offset + 2rem;
+    }
+
+    &:last-child {
+        padding-bottom: $bottom-offset - 2rem;
+    }
+}
+
+$height-video: calc(100vh - #{$header-height} - #{$top-offset} - #{$bottom-offset});
+
+.commentColumn {
+    position: absolute;
+    top: $top-offset + 2rem;
+
+    height: $height-video;
+    right: $fields-offset;
+
+    flex: 0 1 41.8rem;
+    max-width: min(
+        41.8rem,
+        calc(50vw - (($height-video * (9 / 16)) / 2) - 1.5rem - 2rem - 6.4rem - 3rem)
+    );
+    overflow-y: auto;
+
+    width: 40rem;
+
+    @include m.max-media('xl') {
+        &.openedComments {
+            max-width: min(
+                41.8rem,
+                calc(68vw - (($height-video * (9 / 16)) / 2) - 1.5rem - 2rem - 4.4rem - 2rem)
+            );
+        }
+    }
+}

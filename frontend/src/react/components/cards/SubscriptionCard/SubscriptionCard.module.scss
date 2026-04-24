@@ -1,0 +1,60 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.subscriptionCard {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+
+    cursor: pointer;
+
+    @include m.max-media('lmd') {
+        gap: 1.4rem;
+    }
+}
+
+.textContent {
+    display: flex;
+    justify-content: space-between;
+}
+
+.infoSection {
+    display: flex;
+    flex-direction: column;
+    // align-items: center;
+    // justify-content: space-between;
+    // gap: 2.4rem;
+    flex: 1;
+}
+
+.wrapperMenuButton {
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.header {
+    margin-bottom: 1.6rem;
+
+    @include m.max-media('lmd') {
+        margin-bottom: 0.8rem;
+    }
+}
+
+.name {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+
+    @include m.wrap-text(1);
+
+    @include m.max-media('lmd') {
+        font-size: 1.8rem;
+        margin-bottom: 0.4rem;
+    }
+}
+
+.description {
+    @include f.body-small;
+    color: $additional-text;
+    @include m.wrap-text(2);
+}

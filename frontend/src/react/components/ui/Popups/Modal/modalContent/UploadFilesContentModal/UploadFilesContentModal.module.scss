@@ -1,0 +1,19 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.uploadFiles {
+    padding: 2.8rem;
+    padding-top: 0;
+
+    width: min(73rem, 100vw - var(--fields-offset) * 2);
+    height: min(46rem, 100vh - $bottom-offset - $top-offset);
+    box-sizing: border-box;
+}
+
+.error {
+    color: var(--color-error, #e53935);
+    font-size: 1.4rem;
+    margin-top: 1.2rem;
+    text-align: center;
+}

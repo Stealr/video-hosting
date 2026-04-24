@@ -1,0 +1,30 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as m;
+@use '@styles/typography' as f;
+
+.smallActionButton {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 3.2rem;
+
+    border: none;
+    background: hsla(0, 0%, 42%, 1);
+    color: $white-text-field-main-text-dark;
+
+    border-radius: 10rem;
+    padding: 0.8rem 1.6rem 0.8rem 1.2rem;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+    span {
+        @include f.button-small;
+    }
+}
+
+.icon{ 
+    width: 1.6rem;
+    height: 1.6rem;
+}

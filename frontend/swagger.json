@@ -1,0 +1,858 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Diplom API",
+        "description": "Backend API documentation",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "API base"
+        },
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/articles": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get infinite articles list",
+                "operationId": "articlesIndex",
+                "parameters": [
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "popular",
+                            "enum": [
+                                "popular",
+                                "newest"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 50,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Infinite articles list",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InfiniteArticleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/articles/{id}": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get article details by id",
+                "operationId": "articleShow",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Article details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ArticleDetails"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Register a new user",
+                "operationId": "authRegister",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registered",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AuthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login with email and password",
+                "operationId": "authLogin",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Logged in",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AuthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid credentials"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Get current user",
+                "operationId": "authMe",
+                "responses": {
+                    "200": {
+                        "description": "Current user",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/refresh": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Refresh access token",
+                "operationId": "authRefresh",
+                "responses": {
+                    "200": {
+                        "description": "Refreshed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AuthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Logout (invalidate current token)",
+                "operationId": "authLogout",
+                "responses": {
+                    "200": {
+                        "description": "Logged out",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/videos": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get infinite media list (videos/shorts/audios)",
+                "operationId": "videosIndex",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "video",
+                            "enum": [
+                                "video",
+                                "short",
+                                "audio"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "popular",
+                            "enum": [
+                                "popular",
+                                "newest"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 50,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Infinite media list",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InfiniteVideoResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/videos/{id}": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get video details by id",
+                "operationId": "videoShow",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Video details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoDetails"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                }
+            }
+        },
+        "/shorts/{id}": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get short details by id",
+                "operationId": "shortShow",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Short details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoDetails"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                }
+            }
+        },
+        "/audios/{id}": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get audio details by id",
+                "operationId": "audioShow",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Audio details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoDetails"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "User": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Ivan"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "ivan@example.com"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "RegisterRequest": {
+                "required": [
+                    "name",
+                    "email",
+                    "password",
+                    "password_confirmation"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Ivan"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "ivan@example.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "secret123"
+                    },
+                    "password_confirmation": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "secret123"
+                    }
+                },
+                "type": "object"
+            },
+            "LoginRequest": {
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "ivan@example.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "secret123"
+                    }
+                },
+                "type": "object"
+            },
+            "AuthResponse": {
+                "required": [
+                    "accessToken",
+                    "tokenType",
+                    "expiresIn",
+                    "user"
+                ],
+                "properties": {
+                    "accessToken": {
+                        "type": "string",
+                        "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+                    },
+                    "tokenType": {
+                        "type": "string",
+                        "example": "bearer"
+                    },
+                    "expiresIn": {
+                        "type": "integer",
+                        "example": 3600
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/User"
+                    }
+                },
+                "type": "object"
+            },
+            "InfiniteMeta": {
+                "required": [
+                    "nextCursor",
+                    "hasNext"
+                ],
+                "properties": {
+                    "nextCursor": {
+                        "type": "string",
+                        "example": "c2b4cc8c-8e3a-4baf-9d0c-22b8a3a9e7a1"
+                    },
+                    "hasNext": {
+                        "type": "boolean",
+                        "example": true
+                    }
+                },
+                "type": "object"
+            },
+            "VideoListItem": {
+                "required": [
+                    "id",
+                    "title",
+                    "thumbnailUrl",
+                    "createdAt",
+                    "pageViews",
+                    "channelUsername",
+                    "duration",
+                    "type"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "Example video"
+                    },
+                    "thumbnailUrl": {
+                        "type": "string",
+                        "example": "https://example.com/thumb.jpg",
+                        "nullable": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-06-18T00:00:00Z",
+                        "nullable": true
+                    },
+                    "pageViews": {
+                        "type": "integer",
+                        "example": 856
+                    },
+                    "channelUsername": {
+                        "type": "string",
+                        "example": "Ivan",
+                        "nullable": true
+                    },
+                    "duration": {
+                        "type": "string",
+                        "example": "1:15",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "video",
+                        "enum": [
+                            "video",
+                            "short",
+                            "audio"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "ArticleListItem": {
+                "required": [
+                    "id",
+                    "title",
+                    "thumbnailUrl",
+                    "createdAt",
+                    "pageViews",
+                    "authorUsername",
+                    "summary"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "Example article"
+                    },
+                    "thumbnailUrl": {
+                        "type": "string",
+                        "example": "https://example.com/thumb.jpg",
+                        "nullable": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-06-20T00:00:00Z",
+                        "nullable": true
+                    },
+                    "pageViews": {
+                        "type": "integer",
+                        "example": 6700
+                    },
+                    "authorUsername": {
+                        "type": "string",
+                        "example": "Ivan",
+                        "nullable": true
+                    },
+                    "summary": {
+                        "type": "string",
+                        "example": "Short preview...",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "InfiniteVideoResponse": {
+                "required": [
+                    "data",
+                    "meta"
+                ],
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/VideoListItem"
+                        }
+                    },
+                    "meta": {
+                        "$ref": "#/components/schemas/InfiniteMeta"
+                    }
+                },
+                "type": "object"
+            },
+            "InfiniteArticleResponse": {
+                "required": [
+                    "data",
+                    "meta"
+                ],
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ArticleListItem"
+                        }
+                    },
+                    "meta": {
+                        "$ref": "#/components/schemas/InfiniteMeta"
+                    }
+                },
+                "type": "object"
+            },
+            "VideoDetails": {
+                "required": [
+                    "id",
+                    "title",
+                    "thumbnailUrl",
+                    "createdAt",
+                    "pageViews",
+                    "channelUsername",
+                    "duration",
+                    "type",
+                    "description"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "Example video"
+                    },
+                    "thumbnailUrl": {
+                        "type": "string",
+                        "example": "https://example.com/thumb.jpg",
+                        "nullable": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-06-18T00:00:00Z",
+                        "nullable": true
+                    },
+                    "pageViews": {
+                        "type": "integer",
+                        "example": 856
+                    },
+                    "channelUsername": {
+                        "type": "string",
+                        "example": "Ivan",
+                        "nullable": true
+                    },
+                    "duration": {
+                        "type": "string",
+                        "example": "1:15",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "video",
+                        "enum": [
+                            "video",
+                            "short",
+                            "audio"
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Описание",
+                        "nullable": true
+                    },
+                    "hlsUrl": {
+                        "type": "string",
+                        "example": "/api/mock/master/9/517006863547524.m3u8",
+                        "nullable": true
+                    },
+                    "audioUrl": {
+                        "type": "string",
+                        "example": "https://data.ifbest.org/.../1080p-743613548346790.m3u8",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "ArticleDetails": {
+                "required": [
+                    "id",
+                    "title",
+                    "content",
+                    "thumbnailUrl",
+                    "createdAt",
+                    "pageViews",
+                    "authorUsername"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "Example article"
+                    },
+                    "content": {
+                        "type": "string",
+                        "example": "<p>HTML content</p>",
+                        "nullable": true
+                    },
+                    "thumbnailUrl": {
+                        "type": "string",
+                        "example": "https://example.com/thumb.jpg",
+                        "nullable": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-06-20T00:00:00Z",
+                        "nullable": true
+                    },
+                    "pageViews": {
+                        "type": "integer",
+                        "example": 6700
+                    },
+                    "authorUsername": {
+                        "type": "string",
+                        "example": "Ivan",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "JWT Authorization header using the Bearer scheme. Example: \\\"Authorization: Bearer {token}\\\""
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Content",
+            "description": "Content"
+        },
+        {
+            "name": "Auth",
+            "description": "Auth"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ]
+}

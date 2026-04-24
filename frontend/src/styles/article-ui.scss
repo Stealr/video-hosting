@@ -1,0 +1,210 @@
+@use '@styles/variables' as *;
+@use '@styles/typography' as f;
+
+@mixin article-content-styles() {
+    color: $white-text-field-main-text-dark;
+
+    h1 {
+        @include f.headline1-large;
+        margin-bottom: 1.6rem;
+        margin-top: 2.4rem;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h2 {
+        @include f.headline2-medium;
+        margin-bottom: 1.4rem;
+        margin-top: 2rem;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    p {
+        @include f.body-medium;
+        margin-bottom: 1.2rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    strong {
+        font-weight: f.$font-weight-bold;
+    }
+
+    em {
+        font-style: italic;
+    }
+
+    u {
+        text-decoration: underline;
+    }
+
+    ul {
+        list-style-type: disc;
+        padding-left: 2.4rem;
+        margin-bottom: 1.6rem;
+
+        li {
+            @include f.body-medium;
+            margin-bottom: 0.8rem;
+            padding-left: 0.8rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        ul {
+            margin-top: 0.8rem;
+            margin-bottom: 0.8rem;
+            list-style-type: circle;
+        }
+    }
+
+    ol {
+        list-style-type: decimal;
+        padding-left: 2.4rem;
+        margin-bottom: 1.6rem;
+
+        li {
+            @include f.body-medium;
+            margin-bottom: 0.8rem;
+            padding-left: 0.8rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        ol {
+            margin-top: 0.8rem;
+            margin-bottom: 0.8rem;
+            list-style-type: lower-alpha;
+        }
+    }
+
+    blockquote {
+        padding-left: 1.6rem;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 1.6rem;
+
+        background-color: #656565;
+        padding: 2rem;
+
+        border-radius: 1.2rem;
+
+        position: relative;
+        &::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: calc(100% - 4rem);
+            background-color: $white-text-field-main-text-dark;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        p {
+            padding-left: 1.6rem;
+            @include f.body-medium;
+            margin-bottom: 0.8rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // a {
+    //     color: $adv-button-text;
+    //     text-decoration: underline;
+    //     transition: color 0.2s ease;
+
+    //     &:hover {
+    //         color: lighten($adv-button-text, 10%);
+    //     }
+    // }
+
+    code {
+        background-color: $tag-button-dark;
+        padding: 0.2rem 0.6rem;
+        border-radius: 0.4rem;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+
+    pre {
+        background-color: $tag-button-dark;
+        padding: 1.6rem;
+        border-radius: 0.8rem;
+        overflow-x: auto;
+        margin-bottom: 1.6rem;
+
+        code {
+            background-color: transparent;
+            padding: 0;
+        }
+    }
+
+    hr {
+        border: none;
+        border-top: 0.1rem solid $border-dark;
+        margin: 2.4rem 0;
+    }
+
+    .article-image-container {
+        width: 100%;
+        max-height: 45rem;
+        border-radius: 1.2rem;
+        background-color: #656565;
+        overflow: hidden;
+        margin-bottom: 1.6rem;
+
+        &.ProseMirror-selectednode {
+            box-shadow: 0 0 0 1px $white-text-field-main-text-dark;
+        }
+
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: 60%;
+            object-fit: contain;
+            height: auto;
+            display: block;
+            border-radius: 1.2rem;
+        }
+    }
+
+    .article-video-container {
+        width: 100%;
+        max-height: 50rem;
+        border-radius: 1.2rem;
+        background-color: #656565;
+        overflow: hidden;
+        margin-bottom: 1.6rem;
+
+        &.ProseMirror-selectednode {
+            box-shadow: 0 0 0 1px $white-text-field-main-text-dark;
+        }
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        video {
+            width: 80%;
+            max-height: 50rem;
+            display: block;
+            border-radius: 1.2rem;
+        }
+    }
+}

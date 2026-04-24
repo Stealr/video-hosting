@@ -1,0 +1,464 @@
+{
+    "accountPopup": {
+        "theme": "Тема",
+        "language": "Язык",
+        "settings": "Настройки",
+        "logout": "Выход",
+        "studio": "Студия",
+
+        "russian": "Русский",
+        "english": "Английский"
+    },
+
+    "notificationsPopup": {
+        "notifications": "Уведомления"
+    },
+
+    "toast": {
+        "mediaReady": "Медиа обработано и опубликовано.",
+        "mediaFailed": "Ошибка загрузки или обработки.",
+        "reactionSaved": "Реакция сохранена.",
+        "reactionError": "Не удалось сохранить реакцию.",
+        "subscribeSuccess": "Вы подписались на канал.",
+        "unsubscribeSuccess": "Вы отписались от канала.",
+        "subscribeError": "Не удалось изменить подписку."
+    },
+
+    "header": {
+        "create": "Создать",
+        "login": "Войти",
+        "createOptions": {
+            "addVideo": "Добавить видео",
+            "addArticle": "Добавить статью",
+            "addAudio": "Загрузить аудио"
+        }
+    },
+
+    "searchInput": {
+        "placeholder": "Поиск"
+    },
+
+    "homePage": {
+        "popular": "Популярное",
+        "shortVideos": "Короткие видео",
+        "audio": "Аудио",
+        "seeMore": "Смотреть больше"
+    },
+
+    "sidebar": {
+        "defaultBtns": {
+            "home": "Главная",
+            "video": "Видео",
+            "article": "Статьи",
+            "audio": "Аудио"
+        },
+        "authBtns": {
+            "subscriptions": "Подписки",
+            "history": "История",
+            "playlists": "Плейлисты",
+            "watchLater": "Смотреть позже",
+            "likes": "Понравившиеся"
+        },
+        "studioBtns": {
+            "home": "Главная",
+            "publications": "Публикации",
+            "statistics": "Статистика",
+            "monetization": "Монетизация"
+        },
+        "settingsBtns": {
+            "profile": "Профиль",
+            "confidentiality": "Конфиденциальность"
+        },
+        "profileName": "Имя пользователя",
+        "settingsTitle": "Настройки"
+    },
+
+    "infoPanel": {
+        "subscribe": "Подписаться"
+    },
+
+    "subscriptionCard": {
+        "subscribe": "Подписаться",
+        "subscribed": "Вы подписаны",
+        "unsubscribe": "Отписаться",
+        "enableNotifications": "Вкл оповещения",
+        "disableNotifications": "Выкл оповещения"
+    },
+
+    "interactionPanel": {
+        "volume": "Громкость",
+        "like": "Мне нравится",
+        "dislike": "Мне не нравится",
+        "comments": "Комментарии",
+        "share": "Поделиться",
+        "scrollUp": "Вверх",
+        "scrollDown": "Вниз",
+        "soundOn": "Включить звук",
+        "soundOff": "Выключить звук",
+        "ellipsisActions": {
+            "notShow": "Не показывать",
+            "autoScroll": "Автопереход",
+            "report": "Пожаловаться"
+        }
+    },
+
+    "actionBar": {
+        "like": "Мне нравится",
+        "dislike": "Мне не нравится",
+        "share": "Поделиться",
+        "save": "Сохранить"
+    },
+
+    "shareContentModal": {
+        "title": "Поделиться",
+        "emailLabel": "Электронная почта",
+        "emailPlaceholder": "Введите ваш email"
+    },
+
+    "commentSection": {
+        "title": "Комментарии"
+    },
+
+    "commentInput": {
+        "placeholder": "Написать комментарий"
+    },
+
+    "commentCard": {
+        "reply": "Ответить"
+    },
+
+    "articleFeed": {
+        "hot": "Горячее",
+        "popular": "Популярное",
+        "currentlyReading": "Сейчас читают"
+    },
+
+    "contentNavigation": {
+        "title": "Содержание"
+    },
+
+    "subscriptionsPage": {
+        "title": "Подписки",
+        "loading": "Загрузка...",
+        "empty": "Пока нет подписок.",
+        "error": "Не удалось загрузить подписки."
+    },
+
+    "historyPage": {
+        "title": "История",
+        "searchPlaceholder": "Поиск по истории",
+        "emptyMessage": "История пуста"
+    },
+
+    "playlistsPage": {
+        "title": "Мои плейлисты"
+    },
+
+    "watchLaterPage": {
+        "title": "Смотреть позже",
+        "searchPlaceholder": "Поиск по истории",
+        "playAll": "Смотреть подряд"
+    },
+
+    "likesPage": {
+        "title": "Понравившиеся",
+        "searchPlaceholder": "Поиск по истории",
+        "playAll": "Смотреть подряд",
+        "loading": "Загрузка...",
+        "empty": "В этой категории нет понравившихся видео.",
+        "error": "Не удалось загрузить список.",
+        "articlesNotSupported": "Лайки статей пока недоступны."
+    },
+
+    "settings": {
+        "profileSettings": "Настройки профиля",
+        "profilePhoto": "Фото профиля",
+        "profilePhotoHint": "Выберите изображение, которое будет отображаться другим пользователям. Поддерживаемые форматы: 1:1",
+        "profileBanner": "Баннер профиля",
+        "profileBannerHint": "Выбирайте изображения размера 2048 x 1152",
+        "uploadImage": "Загрузить изображение",
+        "edit": "Редактировать",
+        "username": "Имя пользователя",
+        "usernamePlaceholder": "Имя пользователя",
+        "selectPlaceholder": "Выбрать",
+        "url": "URL",
+        "urlPlaceholder": "URL",
+        "email": "Почта",
+        "emailPlaceholder": "Почта",
+        "description": "Описание",
+        "descriptionPlaceholder": "Вы можете написать всё, что было бы интересно другим пользователям",
+        "socials": "Социальные сети",
+        "socialLinkPlaceholder": "Ссылка",
+        "notifyBloggers": "Присылать уведомления блогеров"
+    },
+
+    "upload": {
+        "dragDropText": "Вставьте видео или загрузите из файлов",
+        "button": "Загрузить",
+        "errors": {
+            "invalidType": "Разрешены только видео- и аудиофайлы",
+            "tooLarge": "Файл слишком большой (максимум 5 ГБ)"
+        }
+    },
+
+    "confidentiality": {
+        "title": "Настройки конфиденциальности",
+        "showEmail": "Показывать адрес электронной почты на странице",
+        "publicPlaylists": "Сделать плейлисты публичными",
+        "rssFeeds": "RSS Feeds",
+        "password": "Пароль",
+        "change": "Сменить"
+    },
+
+    "register": {
+        "title": "Регистрация",
+        "usernamePlaceholder": "Имя пользователя",
+        "required": "Поле не должно быть пустым",
+        "emailPlaceholder": "Электронная почта",
+        "passwordPlaceholder": "Пароль",
+        "confirmPasswordPlaceholder": "Подтверждение пароля",
+        "termsRequired": "Необходимо согласие с условиями",
+        "termsText": "Согласен на обработку ",
+        "personalData": "персональных данных",
+        "andText": " и с ",
+        "userAgreement": "пользовательским соглашением"
+    },
+
+    "login": {
+        "title": "Вход",
+        "emailPlaceholder": "Электронная почта",
+        "required": "Поле не должно быть пустым",
+        "passwordPlaceholder": "Пароль",
+        "rememberMe": "Запомнить",
+        "registerButton": "Регистрация",
+        "loginButton": "Войти",
+        "forgotPassword": "Забыли пароль?"
+    },
+
+    "passwordRecovery": {
+        "title": "Забыли пароль?",
+        "info": "Отправим вам на почту ссылку для сброса пароля",
+        "emailPlaceholder": "Электронная почта",
+        "emailRequired": "Поле не должно быть пустым",
+        "sendButton": "Отправить"
+    },
+
+    "passwordReset": {
+        "title": "Смена пароля",
+        "password": {
+            "placeholder": "Пароль",
+            "required": "Поле не должно быть пустым"
+        },
+        "confirmPassword": {
+            "placeholder": "Повторите пароль",
+            "required": "Поле не должно быть пустым"
+        },
+        "submit": "Сохранить"
+    },
+
+    "playlistDetail": {
+        "title": "Название плейлиста",
+        "watchAll": "Смотреть подряд"
+    },
+
+    "channelDetail": {
+        "popular": "Популярные",
+        "popularVideos": "Популярные видео канала",
+        "shorts": "Короткие видео",
+        "shortsVideos": "Короткие видео",
+        "articles": "Статьи",
+        "articlesContent": "Статьи",
+        "subscribe": "Подписаться",
+        "subscribed": "Вы подписаны",
+        "unsubscribe": "Отписаться"
+    },
+
+    "homeStudio": {
+        "createStudio": "Создание студии",
+        "uploadVideo": "Загрузить видео",
+        "writeArticle": "Написать статью",
+        "uploadAudio": "Загрузить аудио",
+        "content": "Контент",
+        "published": "Опубликованные",
+        "drafts": "Черновики",
+        "moderation": "На модерации",
+        "statistics": "Статистика",
+        "views": "Просмотры",
+        "likes": "Лайки",
+        "subscribers": "Подписчики",
+        "monetization": "Монетизация",
+        "betaVersion": "Beta-версия",
+        "connect": "Подключить"
+    },
+
+    "studio": {
+        "pages": {
+            "home": "Студия",
+            "publications": "Публикации",
+            "createArticle": "Создание статьи",
+            "statistics": "Статистика"
+        },
+
+        "publications": {
+            "columns": {
+                "title": "Публикация",
+                "type": "Тип",
+                "date": "Дата",
+                "status": "Статус",
+                "actions": "Действия"
+            },
+            "noContent": "Нет выложенного контента"
+        },
+
+        "statistics": {
+            "subscribers": "Подписчики",
+            "views": "Просмотры",
+            "likes": "Лайки",
+            "mostPopular": "Просмотры самой популярной публикации",
+            "leastPopular": "Просмотры непопулярной публикации",
+            "averageViews": "Среднее количество просмотров одной публикации",
+            "noData": "Нет данных для отображения статистики"
+        },
+
+        "createVideo": {
+            "title": "Создание видео"
+        },
+
+        "uploadFile": {
+            "title": "Загрузка файла"
+        },
+
+        "video": {
+            "fields": {
+                "title": {
+                    "label": "Название видео",
+                    "placeholder": "Название"
+                },
+                "description": {
+                    "label": "Описание",
+                    "placeholder": "Вы можете написать все, что было бы интересно другим пользователям"
+                },
+                "upload": {
+                    "label": "Загрузите видеофайл",
+                    "hint": "Выберите изображение, которое будет отображаться на карточке видео"
+                },
+                "format": {
+                    "label": "Выбрать формат видео"
+                }
+            },
+            "types": {
+                "video": "Видео",
+                "short": "Шортс",
+                "audio": "Аудио"
+            },
+            "progress": {
+                "uploading": "Загрузка на сервер",
+                "processing": "Обработка видео",
+                "ready": "Готово",
+                "failed": "Ошибка обработки"
+            },
+            "actions": {
+                "draft": "В черновик",
+                "publish": "Выложить"
+            },
+            "background": {
+                "beforeUnloadWarning": "Видео ещё загружается.",
+                "uploadInProgress": "Уже выполняется другая загрузка."
+            },
+            "miniPanel": {
+                "close": "Закрыть"
+            }
+        },
+
+        "audio": {
+            "modalCreateTitle": "Создание аудио",
+            "modalUploadTitle": "Загрузка файла",
+            "title": {
+                "label": "Название аудио",
+                "placeholder": "Название"
+            },
+            "description": {
+                "label": "Описание",
+                "placeholder": "Вы можете написать все, что было бы интересно другим пользователям"
+            },
+            "cover": {
+                "label": "Загрузите обложку",
+                "hint": "Выберите изображение, которое будет отображаться на карточке аудио"
+            },
+            "actions": {
+                "draft": "В черновик",
+                "publish": "Выложить"
+            }
+        }
+    },
+
+    "createArticle": {
+        "title": "Название статьи",
+        "description": "Описание",
+        "preview": "Превью",
+        "fillRequired": "Заполните обязательные поля",
+        "uploadArticle": "Загрузка статьи",
+        "requiredField": "Поле обязательно",
+        "titlePlaceholder": "Название",
+        "descriptionPlaceholder": "Вы можете написать все, что было бы интересно другим пользователям",
+        "previewHint": "Выберите изображение, которое будет отображаться на превью вашей статьи",
+        "next": "Далее",
+        "step2": {
+            "playlist": {
+                "title": "Выбрать плейлист"
+            },
+            "access": {
+                "title": "Доступ к контенту",
+                "public": "Публичный",
+                "private": "Приватный"
+            },
+            "actions": {
+                "draft": "В черновик",
+                "publish": "Выложить"
+            }
+        }
+    },
+    "selectTypeContent": {
+        "all": "Все",
+        "video": "Видео",
+        "clips": "Ролики",
+        "articles": "Статьи",
+        "music": "Музыка"
+    },
+
+    "labels": {
+        "publications": "публикаций",
+        "publications_one": "публикация",
+        "publications_few": "публикации",
+        "subscribers": "подписчиков",
+        "subscribers_one": "подписчик",
+        "subscribers_few": "подписчика",
+        "views": "просмотров",
+        "views_one": "просмотр",
+        "views_few": "просмотра",
+        "timeAgo": {
+            "justNow": "только что",
+            "ago": "назад",
+            "year": "год",
+            "year_few": "года",
+            "year_many": "лет",
+            "month": "месяц",
+            "month_few": "месяца",
+            "month_many": "месяцев",
+            "day": "день",
+            "day_few": "дня",
+            "day_many": "дней",
+            "hour": "час",
+            "hour_few": "часа",
+            "hour_many": "часов",
+            "minute": "минута",
+            "minute_few": "минуты",
+            "minute_many": "минут"
+        },
+        "numberFormat": {
+            "thousand": "тыс",
+            "million": "млн",
+            "billion": "млрд"
+        }
+    }
+}

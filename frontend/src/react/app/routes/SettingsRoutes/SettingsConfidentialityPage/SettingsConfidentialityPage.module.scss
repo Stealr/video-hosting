@@ -1,0 +1,29 @@
+@use '@styles/variables' as *;
+@use '@styles/typography' as f;
+
+.page {
+    max-width: 91.2rem;
+}
+
+.title {
+    margin-bottom: 4rem;
+}
+
+.notificationsSection {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.notificationsItem {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 64.6rem;
+}
+
+.notificationsText {
+    @include f.body-medium;
+    font-weight: 600;
+}

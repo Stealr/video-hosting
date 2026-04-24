@@ -1,0 +1,66 @@
+.miniPanel {
+    position: fixed;
+    right: 1.6rem;
+    bottom: 1.6rem;
+    z-index: 100;
+    width: min(22rem, calc(100vw - 3.2rem));
+    padding: 1rem 1.2rem;
+    border-radius: 0.8rem;
+    background: rgba(24, 24, 28, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.45);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.title {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text-primary, #f2f2f2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.closeBtn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+
+    &:hover {
+        color: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.06);
+    }
+}
+
+.statusLine {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.errorText {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #ff6b6b;
+}
